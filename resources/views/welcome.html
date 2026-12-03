@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ app_name }}</title>
+<style>
+  :root {
+    --bg: #0b0c10;
+    --panel: #11131a;
+    --line: #23262f;
+    --ink: #e8eaf0;
+    --muted: #8a90a2;
+    --accent: #ff2d20;
+    --code: #9ae6b4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 78% -10%, rgba(255,45,32,.16), transparent 65%),
+      radial-gradient(700px 380px at 8% 0%, rgba(87,120,255,.10), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 56px 22px 72px; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .mark {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: linear-gradient(145deg, var(--accent), #7a120c);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 12px 30px rgba(255,45,32,.25);
+    display: grid; place-items: center;
+    font-weight: 700; letter-spacing: -.04em;
+  }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -.02em; }
+  .badge {
+    border: 1px solid var(--line); color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px;
+  }
+  .lede { color: var(--muted); max-width: 640px; margin: 22px 0 34px; }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,.025), transparent), var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .card p { margin: 0; color: var(--ink); }
+  .card code { color: var(--code); }
+  section { margin-top: 38px; }
+  h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  th { background: #0e1016; color: var(--muted); font-weight: 500; }
+  tr:last-child td { border-bottom: 0; }
+  .m { color: var(--accent); font-weight: 600; width: 74px; }
+  .path { color: var(--code); }
+  pre {
+    background: #0e1016; border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; overflow: auto; font-size: 13px; color: #c9d1e3;
+  }
+  footer { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="mark">C</div>
+      <h1>{{ app_name }}</h1>
+      <span class="badge">v{{ version }}</span>
+      <span class="badge">{{ environment }}</span>
+    </header>
+
+    <p class="lede">
+      The Laravel application shape — kernel, container, router, middleware,
+      query builder, validator, views — compiled as a single <b>C11</b> binary.
+      No PHP, no interpreter, no framework boot per request.
+    </p>
+
+    <div class="grid">
+      <div class="card"><h2>Kernel</h2><p><code>lc_app_handle</code><br>middleware → router → controller</p></div>
+      <div class="card"><h2>Container</h2><p><code>lc_app_make</code><br>bindings, singletons, providers</p></div>
+      <div class="card"><h2>Router</h2><p><code>/api/users/{id}</code><br>{{ routes }} routes registered</p></div>
+      <div class="card"><h2>Database</h2><p><code>lc_query_*</code><br>SQLite query builder</p></div>
+    </div>
+
+    <section>
+      <h3>Try the API</h3>
+      <table>
+        <tr><th>Method</th><th>URI</th><th>What it does</th></tr>
+        <tr><td class="m">GET</td><td class="path">/api/ping</td><td>JSON round-trip baseline</td></tr>
+        <tr><td class="m">GET</td><td class="path">/api/health</td><td>Runtime and build information</td></tr>
+        <tr><td class="m">GET</td><td class="path">/api/compute?n=25</td><td>Recursive Fibonacci, CPU baseline</td></tr>
+        <tr><td class="m">GET</td><td class="path">/api/items/42</td><td>Route parameter + nested JSON</td></tr>
+        <tr><td class="m">GET</td><td class="path">/api/users</td><td>SQLite list with limit/offset</td></tr>
+        <tr><td class="m">GET</td><td class="path">/api/users/1</td><td>Fetch one row</td></tr>
+        <tr><td class="m">POST</td><td class="path">/api/users</td><td>Validate and insert</td></tr>
+        <tr><td class="m">PUT</td><td class="path">/api/users/1</td><td>Validate and update</td></tr>
+        <tr><td class="m">DELETE</td><td class="path">/api/users/1</td><td>Delete a row</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h3>Create a user</h3>
+      <pre>curl -s -X POST http://localhost:8080/api/users \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Ada Lovelace","email":"ada@example.com"}'</pre>
+    </section>
+
+    <footer>{{ app_name }} {{ version }} — {{ environment }} — built {{ year }}. This page is rendered by the built-in view engine.</footer>
+  </div>
+</body>
+</html>

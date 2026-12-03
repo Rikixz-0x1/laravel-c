@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ app_name }}</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(circle at 20% 10%, #1e293b, #0b1120 60%);
+    color: #e2e8f0;
+    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { width: min(640px, 90vw); padding: 48px 40px; }
+  .badge {
+    display: inline-block; padding: 4px 10px; border-radius: 999px;
+    background: #13233d; color: #7dd3fc; font-size: 12px;
+    letter-spacing: .14em; text-transform: uppercase;
+  }
+  h1 { font-size: 42px; margin: 20px 0 8px; letter-spacing: -.02em; }
+  p { color: #94a3b8; margin: 0 0 28px; }
+  code {
+    background: #111c2e; border: 1px solid #1e2d45; border-radius: 8px;
+    padding: 3px 8px; color: #bae6fd;
+  }
+  ul { padding-left: 20px; color: #cbd5e1; }
+  footer { margin-top: 36px; font-size: 13px; color: #64748b; }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">Laravel C</span>
+  <h1>{{ app_name }}</h1>
+  <p>The Laravel application structure, compiled to C. No PHP, no interpreter.</p>
+  <ul>
+    <li><code>routes/web.c</code> — define routes</li>
+    <li><code>app/Http/Controllers</code> — controllers</li>
+    <li><code>database/migrations</code> — migrations</li>
+    <li><code>resources/views</code> — views</li>
+  </ul>
+  <footer>v{{ version }} · env {{ environment }}</footer>
+</main>
+</body>
+</html>

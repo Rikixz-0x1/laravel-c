@@ -1,0 +1,21 @@
+# build output
+build/
+
+# local state
+.env
+database/database.sqlite
+database/database.sqlite-shm
+database/database.sqlite-wal
+
+# generated Laravel reference app (composer install)
+benchmarks/php-app/vendor/
+benchmarks/php-app/node_modules/
+benchmarks/php-app/.env
+
+# editor
+.idea/
+.vscode/
+
+# entry-point binaries
+/artisan
+/public/index

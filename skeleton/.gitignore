@@ -1,0 +1,6 @@
+/artisan
+/public/index
+/database/database.sqlite
+/database/database.sqlite-shm
+/database/database.sqlite-wal
+/.env
